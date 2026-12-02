@@ -10,24 +10,37 @@ document.addEventListener("visibilitychange", () => {
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 const photographs = Array.from(document.querySelectorAll("[data-reveal]"));
 if ("IntersectionObserver" in window && !motionPreference.matches) {
-  const observer = new IntersectionObserver(entries => {
-    entries.forEach(entry => {
-      if (entry.isIntersecting) {
-        entry.target.classList.remove("reveal-pending");
-        observer.unobserve(entry.target);
+  const observers = [];
+  const watchPhotographs = (group, options) => {
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && entry.intersectionRatio >= options.threshold) {
+          entry.target.classList.remove("reveal-pending");
+          observer.unobserve(entry.target);
+        }
+      });
+    }, options);
+    observers.push(observer);
+    group.forEach(photo => {
+      // Keep photographs already on screen visible when returning to the page.
+      if (photo.getBoundingClientRect().top >= window.innerHeight) {
+        photo.classList.add("reveal-pending");
+        observer.observe(photo);
       }
     });
-  }, {threshold: 0.12});
-  photographs.forEach(photo => {
-    if (photo.getBoundingClientRect().top >= window.innerHeight) {
-      photo.classList.add("reveal-pending");
-      observer.observe(photo);
-    }
+  };
+  // Let a quarter of each dish enter the reading area before the slow reveal.
+  watchPhotographs(photographs.filter(photo => photo.matches(".floating-dish")), {
+    threshold: 0.25,
+    rootMargin: "0px 0px -60px 0px"
+  });
+  watchPhotographs(photographs.filter(photo => !photo.matches(".floating-dish")), {
+    threshold: 0.12
   });
   motionPreference.addEventListener("change", event => {
     if (event.matches) {
       photographs.forEach(photo => photo.classList.remove("reveal-pending"));
-      observer.disconnect();
+      observers.forEach(observer => observer.disconnect());
     }
   });
 }

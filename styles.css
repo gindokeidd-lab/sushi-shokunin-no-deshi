@@ -46,22 +46,24 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid var(-
 .film figcaption{display:flex;justify-content:space-between;gap:20px;padding-top:16px;color:var(--muted);font-size:.875rem;letter-spacing:.04em;line-height:1.8}.film-duration{font-family:var(--sans);white-space:nowrap}
 .taste-intro{text-align:center;padding:105px 0 60px}.taste-intro .eyebrow{margin-bottom:20px}.taste-intro p:last-child{color:var(--muted);margin:24px auto 0;max-width:700px}.taste-keywords{letter-spacing:.04em}
 /* Each source photo appears once; the overlapping group stays in document flow. */
-.food-collage{position:relative;isolation:isolate;height:980px;margin:0 auto;width:100%}
+.food-collage{position:relative;isolation:isolate;height:1105px;margin:0 auto;width:100%}
 .floating-dish{position:absolute;transform:translateY(0);opacity:1}
 .photo-float{height:100%;box-shadow:0 24px 65px #0008;animation:dish-float 9s ease-in-out infinite alternate;animation-delay:var(--drift-delay,0s)}
 .floating-dish img{width:100%;height:100%;object-fit:cover}
 .dish-one{left:0;top:30px;width:40%;height:505px;z-index:1;--drift-delay:-2s}.dish-one img{object-position:50% 66%}
 .dish-two{right:1%;top:0;width:34%;height:490px;z-index:2;--drift-delay:-5s}.dish-two img{object-position:50% 61%}
 .dish-three{left:29%;top:340px;width:43%;height:385px;z-index:3;--drift-delay:-7s}.dish-three img{object-position:50% 60%}
-.dish-four{right:0;top:620px;width:32%;height:340px;z-index:4;--drift-delay:-3s}
-.dish-five{left:3%;top:665px;width:49%;height:290px;z-index:5;--drift-delay:-6s}.dish-five img{object-position:50% 76%}
+.dish-four{right:3%;top:785px;width:34%;height:300px;z-index:4;--drift-delay:-3s}
+.dish-five{left:3%;top:815px;width:44%;height:260px;z-index:5;--drift-delay:-6s}.dish-five img{object-position:50% 76%}
 @keyframes dish-float{from{transform:translateY(0)}to{transform:translateY(-12px)}}
 [data-reveal]{transition:opacity 1.2s ease,transform 1.3s cubic-bezier(.2,.65,.3,1)}
-[data-reveal].reveal-pending{opacity:0;transform:translateY(36px)}.reveal-pending .photo-float{animation-play-state:paused}
+.floating-dish[data-reveal]{transition:opacity 2.5s ease-in-out .35s,transform 2.5s cubic-bezier(.2,.65,.3,1) .35s}
+[data-reveal].reveal-pending{opacity:0;transform:translateY(36px);transition:none}.reveal-pending .photo-float{animation-play-state:paused}
 .food-copy{padding-top:54px;max-width:700px;margin:auto}.food-copy p{color:var(--muted);margin-top:24px}
 .herbs-layout{display:grid;grid-template-columns:1fr 1fr;align-items:center;gap:70px;margin-top:130px}.herbs-copy p:not(.eyebrow){color:var(--muted);margin-top:25px;line-height:2.15}
-.herbs-photos{position:relative;height:610px;isolation:isolate}.herbs-photos figure{position:absolute;box-shadow:0 20px 45px #0007}.herbs-photos img{height:100%;object-fit:cover}
-.herbs-main{width:78%;height:390px;left:0;top:0;z-index:1}.herbs-main img{object-position:50% 62%}.herbs-detail{width:47%;height:255px;right:0;top:300px;z-index:3}.herbs-shop{width:49%;height:245px;left:6%;top:355px;z-index:2}
+.herbs-photos{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;align-items:start}.herbs-photos figure{width:100%;box-shadow:0 20px 45px #0007}.herbs-photos img{height:100%;object-fit:cover}
+.herbs-main{grid-column:1/-1;aspect-ratio:5/4}.herbs-main img{object-position:50% 62%}.herbs-detail{grid-column:2;grid-row:2;aspect-ratio:4/5}.herbs-shop{grid-column:1;grid-row:2;aspect-ratio:4/5}
+.herbs-photos [data-reveal].reveal-pending{transform:none}
 .story-note{text-align:center;margin:90px auto 0;max-width:680px}.fine-rule{display:block;width:50px;height:1px;background:var(--gold);margin:0 auto 30px}.story-note p{font-size:1.125rem;line-height:2.2}.story-note-last{margin-top:25px;color:var(--gold);font-weight:400}
 
 .journey-section{background:var(--panel);border-top:1px solid #252219;border-bottom:1px solid #252219}.journey-layout{display:grid;grid-template-columns:1fr 1.02fr;gap:80px;align-items:start}
@@ -78,8 +80,8 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid var(-
 @media(max-width:1100px) and (min-width:701px){
   .container{width:calc(100% - 64px)}.hero-inner{min-height:750px}.hero-copy,.hero-note{width:65%}.hero-visual{width:68%;right:-12%}.hero-title-large{font-size:7.8vw}.hero-title-small{font-size:4.5vw}.hero-proof{font-size:1rem}.hero-note{font-size:1rem}
   .herbs-layout,.journey-layout,.invitation-layout{gap:38px}.invitation-layout{grid-template-columns:.8fr 1.2fr}.biography{gap:35px}.noren{gap:40px}.section{padding:90px 0}.consultation-section{padding:90px 32px}
-  .food-collage{height:850px}.dish-one{height:430px}.dish-two{height:420px}.dish-three{top:280px;height:340px}.dish-four{top:510px;height:320px}.dish-five{top:560px;height:255px}
-  .herbs-photos{height:510px}.herbs-main{height:330px}.herbs-detail{top:260px;height:200px}.herbs-shop{top:300px;height:200px}.herbs-copy h3{font-size:1.4rem}.eyebrow{letter-spacing:.035em}
+  .food-collage{height:990px}.dish-one{height:430px}.dish-two{height:420px}.dish-three{top:280px;height:340px}.dish-four{top:680px;height:280px}.dish-five{top:710px;height:235px}
+  .herbs-photos{gap:16px}.herbs-copy h3{font-size:1.4rem}.eyebrow{letter-spacing:.035em}
 }
 @media(max-width:700px){
   .container{width:calc(100% - 44px)}.section{padding:80px 0}.section-heading{margin-bottom:36px}
@@ -94,10 +96,10 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid var(-
   .sushi-section{padding-top:80px}.heading-follow{font-size:1.0625rem;line-height:2;margin-top:22px}
   .film{width:calc(100% + 44px);margin-left:-22px}.film video{border-left:0;border-right:0}.film figcaption{padding:12px 22px 0;font-size:.875rem;letter-spacing:0;gap:10px}
   .taste-intro{padding:70px 0 38px}.taste-intro .eyebrow{font-size:clamp(1rem,4.6vw,1.3rem);letter-spacing:0}.taste-intro h3{font-size:clamp(1.2rem,5.4vw,1.7rem)}.taste-intro p:last-child{font-size:1rem;margin-top:22px}
-  .food-collage{height:780px;width:calc(100% + 20px);margin-left:-10px}
-  .dish-one{left:0;top:20px;width:62%;height:300px}.dish-two{right:0;top:155px;width:49%;height:275px}.dish-three{left:3%;top:350px;width:62%;height:240px}.dish-four{right:0;top:530px;width:46%;height:240px}.dish-five{left:0;top:605px;width:63%;height:155px}
+  .food-collage{height:875px;width:calc(100% + 20px);margin-left:-10px}
+  .dish-one{left:0;top:20px;width:62%;height:300px}.dish-two{right:0;top:155px;width:49%;height:275px}.dish-three{left:3%;top:350px;width:62%;height:240px}.dish-four{right:0;top:650px;width:46%;height:205px}.dish-five{left:0;top:675px;width:46%;height:155px}
   .photo-float{box-shadow:0 14px 32px #0009}.food-copy{padding-top:40px}.food-copy p{font-size:1rem;margin-top:20px}
-  .herbs-layout{grid-template-columns:1fr;gap:34px;margin-top:85px}.herbs-copy p:not(.eyebrow){font-size:1rem;margin-top:22px}.herbs-photos{height:455px;width:100%}.herbs-main{width:79%;height:290px}.herbs-detail{width:47%;height:190px;top:230px}.herbs-shop{width:49%;height:195px;top:255px;left:3%}
+  .herbs-layout{grid-template-columns:1fr;gap:34px;margin-top:85px}.herbs-copy p:not(.eyebrow){font-size:1rem;margin-top:22px}.herbs-photos{width:100%;gap:16px}
   .story-note{margin-top:65px}.story-note p{font-size:1rem}.story-note-last{margin-top:22px}
   .journey-layout{grid-template-columns:1fr;gap:38px}.chef-photo{position:static;width:90%;margin:auto}.chef-photo img{aspect-ratio:1/1;object-position:50% 35%}.chef-photo figcaption{padding-top:18px;justify-content:center;gap:20px}.chef-photo figcaption span{font-size:.875rem}.chef-photo figcaption strong{font-size:1.4rem}
   .journey-item{padding-bottom:28px}.journey-item h3{font-size:1.3rem}.journey-item p{font-size:1rem;line-height:2.1}.journey-result{font-size:1.125rem;line-height:1.9;margin-top:10px}.journey-result em{font-size:2rem}.evidence-note{font-size:.8125rem}
@@ -108,5 +110,5 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid var(-
   .consultation-section{padding:72px 16px}.consultation-inner{padding:48px 18px 36px}.consultation-inner .eyebrow{font-size:clamp(1.05rem,4.7vw,1.35rem);letter-spacing:.02em}.consultation-inner h2{font-size:clamp(1.2rem,5.6vw,2rem)}.consultation-question{font-size:.85em;letter-spacing:0;line-height:1.9}
   .consultation-copy{font-size:1rem;line-height:2.15;margin-top:26px}.consultation-button{margin-top:28px;min-height:66px;padding:16px 6px;font-size:clamp(1rem,4.3vw,1.2rem);letter-spacing:.015em}.consultation-availability{font-size:1.125rem}.form-status{font-size:.875rem;margin-top:12px}.site-footer{padding:28px 20px 35px}
 }
-@media(max-width:360px){.food-collage{height:700px}.dish-one{height:260px}.dish-two{top:140px;height:245px}.dish-three{top:310px;height:210px}.dish-four{top:475px;height:210px}.dish-five{top:545px;height:140px}.hero-note .line:first-child{max-width:270px;margin:auto}}
+@media(max-width:360px){.food-collage{height:780px}.dish-one{height:260px}.dish-two{top:140px;height:245px}.dish-three{top:310px;height:210px}.dish-four{top:580px;height:180px}.dish-five{top:605px;height:140px}.hero-note .line:first-child{max-width:270px;margin:auto}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}[data-reveal].reveal-pending{opacity:1;transform:none}}
