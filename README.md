@@ -15,10 +15,9 @@
 - `assets/寿司職人の弟子.mp4`: 提供された動画
 - `assets/web/`: 原本から作成した軽量な表示用画像と動画ポスター
 
-フォントは `assets/fonts/` に同梱しています。募集見出しは Kaisei Tokumin Bold、本文は Shippori Mincho Regular、見出し・金文字は Shippori Mincho SemiBold です。いずれも Google Fonts の公開配布元から本文で使用する文字を含む WOFF2 を取得しました。SIL Open Font License 1.1 のライセンスと著作権表示も同梱しています。本文に文字を追加する場合はフォントの収録文字も更新します。
+フォントは `assets/fonts/` に同梱しています。Noto Serif JP に統一し、FVの募集見出しは Light（300）、本文・その他の見出し・金文字は Regular（400）です。Google Fonts の公開配布元から本文で使用する文字を含む WOFF2 を取得しました。SIL Open Font License 1.1 のライセンスと著作権表示も同梱しています。本文に文字を追加する場合はフォントの収録文字も更新します。
 
-- [Kaisei Tokumin 配布元・ライセンス](https://github.com/google/fonts/tree/main/ofl/kaiseitokumin)
-- [Shippori Mincho 配布元・ライセンス](https://github.com/google/fonts/tree/main/ofl/shipporimincho)
+- [Noto Serif JP 配布元・ライセンス](https://github.com/google/fonts/tree/main/ofl/notoserifjp)
 
 閲覧時の外部フォント通信や解析タグはありません。端末の「視差効果を減らす」設定では登場・浮遊アニメーションを停止し、すべての内容を表示します。JavaScriptが無効でも写真を表示します。
 
@@ -28,12 +27,12 @@
 
 | 原本 | 表示用画像 | 配置 |
 | --- | --- | --- |
-| IMG_2663.JPG | hero-sushi.webp | FV |
+| IMG_2671.JPG | hero.webp | FV |
 | IMG_2660.JPG | dish-seasonal.webp | 料理コラージュ |
 | IMG_2665.JPG | dish-warm.webp | 料理コラージュ |
 | IMG_2666.JPG | dish-glass.webp | 料理コラージュ |
 | IMG_2668.JPG | dish-dessert.webp | 料理コラージュ |
-| IMG_2671.JPG | dish-tuna.webp | 料理コラージュ |
+| IMG_2663.JPG | hero-sushi.webp | 料理コラージュ |
 | IMG_2672.JPG | herbs.webp | バリでの調理 |
 | IMG_2673.JPG | spices.webp | 香辛料 |
 | IMG_2674.JPG | spice-shop.webp | バリの香辛料店 |
