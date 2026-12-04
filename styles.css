@@ -28,9 +28,9 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid var(-
 .hero-copy{position:relative;width:60%;z-index:2;text-align:center}
 .hero-proof{font-size:clamp(1rem,1.55vw,1.42rem);letter-spacing:.035em;line-height:1.9;margin-bottom:42px}
 .hero-title-small{display:block;font-size:clamp(2rem,4vw,4rem);letter-spacing:.1em;line-height:1.6;font-weight:300;animation:invitation-in 1s .12s both}
-.hero-title-large{display:block;font-family:"YuMincho","Yu Mincho",var(--display);font-weight:400;font-size:clamp(4.2rem,7.7vw,7.5rem);letter-spacing:.08em;line-height:1.55;white-space:nowrap;animation:invitation-in 1.1s .8s both}
-/* Fixed title artwork keeps the chosen Yu Mincho lettering identical on phones. */
-.hero-title-outline{display:block;width:5.4em;height:1.55em;max-width:100%;margin-inline:auto}
+.hero-title-large{display:block;font-family:var(--display);font-weight:400;font-size:clamp(4.2rem,7.7vw,7.5rem);letter-spacing:.08em;line-height:1.55;white-space:nowrap;animation:invitation-in 1.1s .8s both}
+/* The calligraphic sign uses a luminance mask so its black matte stays invisible. */
+.hero-title-sign{display:block;width:5.4em;height:1.55em;max-width:100%;margin-inline:auto}
 .sr-only{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip-path:inset(50%);white-space:nowrap;border:0}
 .availability{display:flex;align-items:center;justify-content:center;gap:24px;color:var(--gold);font-size:clamp(1.6rem,2.7vw,2.4rem);margin:22px auto 0;letter-spacing:.08em;line-height:1.5;animation:invitation-in 1s 1.55s both}
 .availability:before,.availability:after{content:"";width:64px;height:1px;background:linear-gradient(90deg,transparent,var(--gold));opacity:.85}.availability:after{transform:rotate(180deg)}
