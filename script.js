@@ -22,14 +22,14 @@ if ("IntersectionObserver" in window && !motionPreference.matches) {
     }, options);
     observers.push(observer);
     group.forEach(photo => {
-      // Keep photographs already on screen visible when returning to the page.
+      // Observe the stable grid cell; only its inner photo moves and shrinks.
       if (photo.getBoundingClientRect().top >= window.innerHeight) {
         photo.classList.add("reveal-pending");
         observer.observe(photo);
       }
     });
   };
-  // Let a quarter of each dish enter the reading area before the slow reveal.
+  // Let a quarter of each settled cell enter before the slow descending reveal.
   watchPhotographs(photographs.filter(photo => photo.matches(".floating-dish")), {
     threshold: 0.25,
     rootMargin: "0px 0px -60px 0px"
