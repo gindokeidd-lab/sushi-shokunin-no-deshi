@@ -1,18 +1,11 @@
 "use strict";
 
-// Background playback respects motion preferences and a deliberate pause.
+// Background playback pauses offscreen and respects reduced-motion preferences.
 const motionPreference = window.matchMedia("(prefers-reduced-motion: reduce)");
 const film = document.getElementById("hero-film");
-const filmToggle = document.getElementById("film-toggle");
-let manuallyPaused = false;
 let heroVisible = true;
-if (film && filmToggle) {
+if (film) {
   film.muted = true;
-  filmToggle.hidden = false;
-  const updateFilmControl = () => {
-    filmToggle.dataset.playing = String(!film.paused);
-    filmToggle.querySelector(".film-toggle-label").textContent = film.paused ? "背景動画を再生" : "動画を一時停止";
-  };
   const playFilm = () => {
     const source = film.querySelector("source");
     if (!source.hasAttribute("src")) {
@@ -20,19 +13,12 @@ if (film && filmToggle) {
       film.load();
     }
     const playback = film.play();
-    if (playback) playback.catch(updateFilmControl);
+    if (playback) playback.catch(() => { /* Keep the poster when autoplay is unavailable. */ });
   };
   const syncFilm = () => {
-    if (document.hidden || !heroVisible || motionPreference.matches || manuallyPaused) film.pause();
+    if (document.hidden || !heroVisible || motionPreference.matches) film.pause();
     else playFilm();
   };
-  film.addEventListener("play", updateFilmControl);
-  film.addEventListener("pause", updateFilmControl);
-  film.addEventListener("error", () => { film.pause(); updateFilmControl(); });
-  filmToggle.addEventListener("click", () => {
-    if (film.paused) { manuallyPaused = false; playFilm(); }
-    else { manuallyPaused = true; film.pause(); }
-  });
   document.addEventListener("visibilitychange", syncFilm);
   motionPreference.addEventListener("change", syncFilm);
   if ("IntersectionObserver" in window) {
@@ -42,7 +28,6 @@ if (film && filmToggle) {
     }, { threshold: 0 });
     heroObserver.observe(document.querySelector(".hero"));
   }
-  updateFilmControl();
   syncFilm();
 }
 

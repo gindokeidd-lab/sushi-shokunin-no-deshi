@@ -42,9 +42,6 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid var(-
 .hero-note{font-size:1rem;line-height:2.1;color:var(--ink);margin-top:13px}
 .scroll-cue{position:absolute;left:50%;bottom:36px;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:14px;text-decoration:none;width:max-content;max-width:calc(100% - 40px);padding:10px;font-size:.875rem;letter-spacing:.04em}
 .scroll-cue i{width:1px;height:32px;background:linear-gradient(var(--gold),transparent)}
-.film-toggle{position:absolute;right:24px;top:22px;display:flex;align-items:center;gap:9px;padding:9px 13px;min-height:42px;background:#08080888;border:1px solid #c5a66d66;color:var(--ink);font-size:.875rem;cursor:pointer}
-.film-toggle-icon{width:10px;height:12px;border-left:3px solid currentColor;border-right:3px solid currentColor}
-.film-toggle[data-playing="false"] .film-toggle-icon{width:0;height:0;border:6px solid transparent;border-right:0;border-left:9px solid currentColor}
 @keyframes invitation-in{from{opacity:0;transform:translateY(14px);filter:blur(4px)}to{opacity:1;transform:translateY(0);filter:blur(0)}}
 .sushi-section{overflow:clip}.taste-intro{text-align:center;margin:0 auto 56px}.taste-intro p:last-child{font-size:1.125rem;color:var(--muted)}.taste-keywords{letter-spacing:.1em;margin-bottom:18px}
 /* Five independent grid cells settle with a small, consistent gap. */
@@ -111,7 +108,7 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid var(-
 .consultation-button{display:block;margin:38px auto 0;max-width:460px;width:100%;min-height:72px;padding:18px 20px;border:1px solid #c2a96e;border-radius:0;background:#c2a66e;color:#15120c;font-size:1.2rem;letter-spacing:.06em;line-height:1.6;font-weight:400;opacity:1;cursor:not-allowed;white-space:nowrap}
 .consultation-duration{margin-top:18px;font-size:1.125rem;color:var(--gold)}.form-status{font-size:.875rem;color:var(--muted);margin-top:12px}
 .site-footer{text-align:center;border-top:1px solid #29251d;padding:35px 24px 45px;color:var(--muted)}.site-footer p:first-child{font-size:1.2rem;letter-spacing:.1em;color:var(--gold)}.site-footer p:last-child{font-size:1rem;letter-spacing:.15em;margin-top:6px}
-@media(hover:hover){.revenue-scroll summary:hover{background:#c5a66d0a}.film-toggle:hover{background:#080808cc}}
+@media(hover:hover){.revenue-scroll summary:hover{background:#c5a66d0a}}
 @media(max-width:1100px) and (min-width:701px){
  .container{width:calc(100% - 64px)}.section{padding:90px 0}.hero-inner{padding-left:6%;padding-right:6%}.hero h1{font-size:3.8vw;letter-spacing:.025em}.herbs-layout,.starting-layout{gap:38px}.herbs-photos{gap:16px}.starting-copy h2{font-size:2.9vw}.eyebrow{letter-spacing:.035em}
 }
@@ -123,7 +120,7 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid var(-
  .hero-visual:after{background:linear-gradient(180deg,#08080860,#08080870 30%,#080808a8 70%,#080808 100%)}.hero-visual video{object-position:52% center;filter:brightness(.64)}
  .hero-intro{font-size:1.0625rem;letter-spacing:.04em;margin-bottom:30px}.hero h1{font-size:clamp(1.4rem,6.95vw,2.85rem);line-height:1.9;letter-spacing:.025em}.hero-question{font-size:1.23em;margin-top:10px}.hero-question .phrase{display:block}
  .hero-evidence{margin-top:32px}.hero-proof{font-size:1rem;line-height:1.85;letter-spacing:.02em}.hero-proof>.phrase{display:block}.hero-proof strong{font-size:1.75em}.hero-note{font-size:.9375rem;margin-top:16px;line-height:2.05}
- .film-toggle{top:18px;right:18px;padding:8px 10px;font-size:.875rem}.scroll-cue{bottom:22px;font-size:.875rem;gap:11px}.scroll-cue i{height:25px}
+.scroll-cue{bottom:22px;font-size:.875rem;gap:11px}.scroll-cue i{height:25px}
  .taste-intro{margin-bottom:38px}.taste-intro p:last-child{font-size:1rem}.taste-keywords{font-size:1.15rem}
  .food-collage{gap:10px}.floating-dish{grid-column:span 3;aspect-ratio:3/4}.dish-three{grid-column:1/-1;aspect-ratio:3/2;--reveal-delay:.35s}.dish-four,.dish-five{aspect-ratio:1/1}.photo-float{box-shadow:0 14px 32px #0009}.food-copy{padding-top:40px}.food-copy p{font-size:1rem;margin-top:20px}
  .herbs-layout{grid-template-columns:1fr;gap:34px;margin-top:85px}.herbs-copy p:not(.eyebrow){font-size:1rem;margin-top:22px}.herbs-photos{width:100%;gap:16px}
@@ -138,3 +135,4 @@ a:focus-visible,button:focus-visible,video:focus-visible{outline:2px solid var(-
 }
 @media(max-width:360px){.scroll-sheet-inner{padding-inline:15px}.revenue-table td{font-size:1.125rem}.revenue-table tfoot td{font-size:1.5rem}.mentor{grid-template-columns:80px 1fr;gap:16px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*:before,*:after{animation:none!important;transition:none!important}[data-reveal].reveal-pending,.floating-dish.reveal-pending .photo-float{opacity:1;transform:none}}
+.consultation-copy .phrase{max-width:100%}
